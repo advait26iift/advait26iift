@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Advait 2026 : Passport for Party</title>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html, body {
+        height: 100%;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: url("bg.webp") no-repeat center center fixed;
+        background-size: cover;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+
+    /* Vignette */
+    body::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at center, rgba(0,0,0,0) 40%, rgba(0,0,0,0.75) 100%);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    #book-container {
+        position: relative;
+        z-index: 2;
+        width: 92vw;
+        height: 88vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #flipbook {
+        width: 100%;
+        height: 100%;
+    }
+
+    .page {
+        background: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .page img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    /* Tap to Enter Overlay */
+    #music-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.85);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 24px;
+        letter-spacing: 2px;
+        cursor: pointer;
+        z-index: 9999;
+        transition: opacity 0.5s ease;
+    }
+
+    #music-overlay.hidden {
+        opacity: 0;
+        pointer-events: none;
+    }
+</style>
+</head>
+<body>
+
+<!-- Music -->
+<audio id="bg-music" src="music.mp3" loop></audio>
+
+<!-- Tap to Start -->
+<div id="music-overlay">Tap to Enter ✈️</div>
+
+<div id="book-container">
+    <div id="flipbook">
+
+        <div class="page" data-density="hard"><img src="1.webp"></div>
+        <div class="page"><img src="2.webp"></div>
+        <div class="page"><img src="3.webp"></div>
+        <div class="page"><img src="4.webp"></div>
+        <div class="page"><img src="5.webp"></div>
+        <div class="page"><img src="6.webp"></div>
+        <div class="page"><img src="7.webp"></div>
+        <div class="page"><img src="8.webp"></div>
+        <div class="page"><img src="9.webp"></div>
+        <div class="page"><img src="10.webp"></div>
+        <div class="page"><img src="11.webp"></div>
+        <div class="page"><img src="12.webp"></div>
+        <div class="page"><img src="13.webp"></div>
+        <div class="page"><img src="14.webp"></div>
+        <div class="page"><img src="15.webp"></div>
+        <div class="page"><img src="16.webp"></div>
+        <div class="page"><img src="17.webp"></div>
+        <div class="page"><img src="18.webp"></div>
+        <div class="page" data-density="hard"><img src="19.webp"></div>
+
+    </div>
+</div>
+
+<script>
+    const flipbookElement = document.getElementById("flipbook");
+    const music = document.getElementById("bg-music");
+    const overlay = document.getElementById("music-overlay");
+
+    const pageFlip = new St.PageFlip(flipbookElement, {
+        width: 600,
+        height: 800,
+        size: "stretch",
+        minWidth: 280,
+        maxWidth: 1000,
+        minHeight: 400,
+        maxHeight: 1300,
+        showCover: true,
+        mobileScrollSupport: false,
+        usePortrait: true,
+        autoSize: true,
+        useMouseEvents: true,
+        flippingTime: 900,
+        drawShadow: true,
+        maxShadowOpacity: 0.55
+    });
+
+    pageFlip.loadFromHTML(document.querySelectorAll(".page"));
+
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "ArrowRight") pageFlip.flipNext();
+        if (e.key === "ArrowLeft") pageFlip.flipPrev();
+    });
+
+    window.addEventListener("resize", () => {
+        pageFlip.update();
+    });
+
+    // Try autoplay
+    window.addEventListener("load", () => {
+        music.volume = 0.6;
+        const playPromise = music.play();
+        if (playPromise !== undefined) {
+            playPromise.then(() => {
+                overlay.classList.add("hidden");
+            }).catch(() => {
+                overlay.style.display = "flex";
+            });
+        }
+    });
+
+    // User interaction fallback
+    overlay.addEventListener("click", () => {
+        music.play();
+        overlay.classList.add("hidden");
+    });
+</script>
+
+</body>
+</html>
